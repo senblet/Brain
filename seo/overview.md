@@ -136,7 +136,10 @@ Violations can demote a page or remove a whole site. **MUST NOT:**
 - No excessive or distracting ads; no intrusive interstitials; make the main
   content clearly distinguishable.
 - Tools: PageSpeed Insights, Lighthouse, Search Console's Core Web Vitals and
-  HTTPS reports.
+  HTTPS reports. The Core Web Vitals report uses real-user Chrome data over
+  28 days, so a new site shows "No data available"; until it fills, use
+  PageSpeed Insights lab data per template and fix templates, not single
+  pages.
 
 ## Promotion
 
@@ -146,6 +149,20 @@ Violations can demote a page or remove a whole site. **MUST NOT:**
 - Links from other sites happen naturally over time; don't manufacture them
   ([spam policies](#spam-policies--never-do-these)). Over-promotion can tire
   users and look like manipulation.
+- **A new domain is mostly a brand problem** *(practitioner)*:
+  - Pick a name nobody else uses: search the exact name in Google, the
+    app stores and GitHub before buying the domain. If a bigger company
+    shares it, the brand searches go to them.
+  - Claim the obvious profiles (GitHub, LinkedIn, X, YouTube, the free
+    listing sites in the category) with the same name, the same
+    one-sentence description and a link back, and list them in
+    `Organization` `sameAs` ([appearance.md](appearance.md#structured-data)).
+    They aren't link building; they make the name resolve to one entity.
+  - Talk about the product where people already read, with the name
+    visible and often without a link: people who care search the name or
+    ask an assistant about it, which is the branded demand a new domain
+    lacks. It doubles as validation — posts that get engagement while the
+    brand line in Search Console stays flat aren't landing.
 
 ## Things not to spend time on (Skip)
 
@@ -183,7 +200,10 @@ Violations can demote a page or remove a whole site. **MUST NOT:**
 - *(practitioner)* An **average position** in Search Console means something
   only when filtered to one page **and** one query; across a pattern or a
   site it's a direction, not a place.
-- **Search Console:** verify ownership, check the Page Indexing report, submit
+- **Search Console:** verify ownership — SHOULD as a **Domain property**
+  (a DNS `TXT` record, left in place), which covers every subdomain and
+  both `http` and `https`; a URL-prefix property covers one. Check the
+  Page Indexing report, submit
   the sitemap, watch the Performance report (queries, pages, countries). Use
   URL Inspection per page (live test, rendered HTML, request indexing).
   Also: Manual Actions, Removals (temporary, ~6 months), Change of Address,
@@ -191,17 +211,37 @@ Violations can demote a page or remove a whole site. **MUST NOT:**
   after significant changes are enough; Google emails new issues.
 - **Tools:** Rich Results Test, PageSpeed Insights, URL Inspection.
 - *(practitioner)* **After each launch, check branded searches:** filter the
-  Performance report by the brand name and compare with before.
+  Performance report by the brand name and compare with before. A new
+  domain usually has too little volume for Search Console's built-in
+  branded filter, so use Query → Custom (regex) with the name and its
+  misspellings joined by `|`: "Matches regex" is brand, "Doesn't match" is
+  non-brand. Record both weekly — it answers whether the site ranks or
+  people only search its name.
+- *(practitioner)* **Rank trackers lag on new domains** — they can show
+  nothing for weeks while Search Console already shows impressions. For
+  the first months, Search Console is the scoreboard; paid tools are for
+  keyword and competitor research.
 - *(practitioner)* **Snapshot the key pages before every deploy** and
   compare after. Four changes quietly kill a site: a page turns `noindex`,
   a canonical points elsewhere, a `200` becomes a `404`, `robots.txt`
-  blocks everything. An agent never makes those four on its own.
+  blocks everything. An agent never makes those four on its own. Per key
+  template: `curl -sI <url> | grep -i x-robots-tag` and
+  `curl -s <url> | grep -i 'name="robots"'` — a `noindex` left over from
+  staging is the classic new-site killer.
 - **Measure changes:** compare before/after on stable pages over months
   ([how long to wait](#ground-truth)).
-- **AI traffic:** AI Overviews and AI Mode are counted in the Performance
-  report under the "Web" search type, not reported separately. ChatGPT search
-  adds `utm_source=chatgpt.com` to the links it sends, so analytics can
-  separate that traffic.
+- **AI traffic:** the **Generative AI performance report** (Search
+  Console, since June 2026) shows clicks, impressions and click-through
+  from AI Overviews and AI Mode, by page, country, device and date. It is
+  a slice of the Performance report's "Web" data, not extra traffic. If
+  the report is missing, the property usually hasn't had enough AI
+  impressions yet; check it monthly. **Decided:** this file said AI
+  features were "not reported separately" (from Google's AI-features
+  page, read 2026-10-05); Search Console's own help now documents the
+  separate report, so the old line is superseded. ChatGPT
+  search adds `utm_source=chatgpt.com` to the links it sends, so analytics
+  can separate that traffic
+  ([ai-search.md](ai-search.md#measuring-ai-visibility-practitioner)).
 
 ---
 
@@ -246,6 +286,13 @@ Research Team with Claude Code",
 `https://x.com/vengeonsp/status/2115055296351555784` (both read 2026-10-28). The pre-deploy snapshot:
 TheoAGI, "The only SEO/GEO article you need",
 `https://x.com/theoagi/status/2120163220312699025` (read 2026-11-11).
+Search Console Help: Domain property,
+`https://support.google.com/webmasters/answer/34592`; Generative AI
+report, `https://support.google.com/webmasters/answer/16984139` (both
+read 2026-12-09). Core Web Vitals on new sites, brand regex, rank-tracker
+lag, `curl` checks and the new-domain brand rules: Ethan (@ethanplusai),
+new-domain launch guide,
+`https://x.com/ethanplusai/status/2130649166414336263` (read 2026-12-09).
 The branded-search check: Oleksii Sidorov,
 `https://x.com/acecreamu/status/2125234701912985928` (read 2026-11-26).
 

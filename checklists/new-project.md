@@ -14,7 +14,10 @@ entirely behind a login.
       `overview.md` from `AGENTS.md` / `CLAUDE.md`.
 - [ ] Domain: a ccTLD (`.cl`) locks the site to one country. If other markets
       are possible later, use a generic TLD with subdirectories.
-- [ ] HTTPS everywhere; HTTP → HTTPS 301; pick `www` or apex and 301 the other.
+- [ ] HTTPS everywhere; HTTP → HTTPS 301; pick `www` or apex and 301 the other,
+      every variant in one hop (`curl -sI` shows one `301`, then `200`).
+- [ ] Before buying the domain: the exact name is free in Google, the app
+      stores and GitHub ([seo/overview.md](../seo/overview.md#promotion)).
 - [ ] Server-side rendering or prerendering for public pages.
 - [ ] Routing uses the History API (no `#/` URLs); links are real `<a href>`.
 - [ ] Readable, hyphenated, lowercase URLs; no session IDs in URLs.
@@ -32,8 +35,12 @@ entirely behind a login.
 - [ ] Mobile-friendly; no full-page interstitials.
 
 **At launch**
-- [ ] Verify the site in Search Console and Bing Webmaster Tools; submit
-      the sitemap.
+- [ ] Verify the site in Search Console as a Domain property (DNS `TXT`)
+      and in Bing Webmaster Tools; submit the sitemap (one per template if
+      there are several).
+- [ ] On Cloudflare: Training set to "Disallow AI Training", never Block —
+      Block now also stops `Googlebot` and `Bingbot`
+      ([seo/ai-search.md](../seo/ai-search.md#googles-ai-features-and-ai-crawlers)).
 - [ ] Check key pages with URL Inspection and the Rich Results Test.
 - [ ] Read the **live** `robots.txt` (a CDN can prepend rules) and check
       the CDN's bot settings and security log for blocked search crawlers
@@ -73,7 +80,8 @@ entirely behind a login.
       against the local rules before publishing.
 
 **Ongoing**
-- [ ] Monthly look at Search Console (indexing, performance, Core Web Vitals).
+- [ ] Monthly look at Search Console (indexing, performance, Core Web Vitals,
+      Generative AI report); weekly brand vs non-brand regex while new.
 - [ ] Monthly: repoint pages to the queries Google already shows them for,
       adding Bing Webmaster Tools queries
       ([seo/content.md](../seo/content.md#improving-existing-pages-practitioner)).
@@ -120,6 +128,8 @@ From [marketing/conversion.md](../marketing/conversion.md).
       launch; checked in in-app browsers.
 - [ ] Internal traffic filtered; GA4 retention set to 14 months.
 - [ ] Prices in HTML text; "How did you hear about us?" at conversion.
+- [ ] Public site: an "AI assistants" custom channel group in GA4, above
+      Referral ([seo/ai-search.md](../seo/ai-search.md#measuring-ai-visibility-practitioner)).
 
 ## Product
 

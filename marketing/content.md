@@ -2,7 +2,8 @@
 
 What to make, how to frame it, where to put it, and who makes it: brand
 positioning, founder and brand accounts, original insight, packaging and
-copy, the funnel and content pillars, channels and social, creators,
+copy, the funnel and content pillars, channels and social, forums and
+launch sites, creators,
 community, testing creative, and building a content team. For writing
 pages that rank, see [seo/content.md](../seo/content.md); for running
 content work with agents, see [agents.md](agents.md) and
@@ -266,9 +267,34 @@ trust, or convert.
   paid audience exists there. **Decided:** operators split between
   "organic first" and "a little paid spend first" (Timothy Davis); they are
   answering different questions, so both are kept with their jobs named.
-- **X specifically:** its ranking (published code) scores replies, shares by
-  DM, follows and profile clicks separately and subtracts predicted mutes and
-  blocks — write for those; space original posts apart (reported).
+- **X specifically:** its ranking (published code, `xai-org/x-algorithm`)
+  scores replies, shares by DM or copied link, follows and profile clicks
+  separately and subtracts predicted mutes and blocks — write for those;
+  space original posts apart (reported). From the same code:
+  - **Strangers only see originals.** The For You feed drops replies and
+    reposts from accounts the viewer doesn't follow. Replies build
+    relationships; your own top-level posts reach new people.
+  - **A post has 48 hours.** The feed filters out older posts. Stay online
+    for the first hour or two to answer replies, and don't post a second
+    thing in that window. A good post is rewritten and posted again later
+    *(practitioner)*.
+  - **Small accounts get a test slot:** posts from authors with few
+    impressions are lifted toward a target feed position.
+  - **Put the link in the first reply.** The code has no explicit link
+    penalty, but two practitioner datasets (1.2M and 297K posts) saw
+    linked posts do about 16–23% worse; correlation, not cause.
+  - DON'T ask for engagement ("reply 'guide'", "like if you agree", "RT")
+    or post fast generic or AI-written replies — the source reads X's spam
+    labels as targeting both. Answering replies on your own post is fine.
+  - *(practitioner)* Reply early to posts in your niche from accounts a
+    little bigger than you, with something the author didn't say (a
+    number, a step, a counterexample). Long posts of exact, copyable steps
+    earn saves and reading time.
+
+  **Decided:** the source turns the weights into points ("a reply is worth
+  5, a link click 0.2"); the repository's own README says the weights
+  multiply each viewer's *predicted probability* of an action, not raw
+  counts, so only the ordering is kept here.
 - **Repurpose from a hall of fame.** Save every post that beats your
   average (title, link, date, reposted yet?). Then, *(practitioner)*:
   **repost** winners after about 90 days — most of the audience never saw
@@ -276,6 +302,49 @@ trust, or convert.
   **remix** it — the same idea in a new form, or the same form with a new
   idea. Text-only platforms test the *idea* cleanly, with no visual to
   confound the result.
+
+## Forums and launch sites
+
+Where a product gets talked about before it ranks. The rule everywhere:
+full value in the post itself, the brand name visible, a link only where
+the place expects one. Why that works for a new domain is in
+[seo/overview.md](../seo/overview.md#promotion).
+
+- **MUST disclose that it's yours** whenever you mention your own product
+  — in the first line on Reddit; Quora's and Stack Exchange's help centres
+  require it too. Stack Exchange flags accounts that only answer where
+  their product is the answer.
+- **Read each community's rules every time you post**; sidebars, wikis and
+  pinned posts change. Most of your activity should not be about your
+  product (subreddits commonly cite a 9:1 / 10% guideline). Lead with the
+  lesson, the numbers or the demo; "I built X, here's the link" is what
+  gets removed. Don't paste the same post into many places on one day;
+  answer every comment for the first hour.
+- **Find the niche places, not the famous ones.** Search Reddit for the
+  *problem* the product solves, sort by top of the past year, and note
+  which communities hold the threads with real comment counts. Also search
+  "[problem] reddit" on Google: a useful comment, without a link, in a
+  thread that already ranks keeps working for months. Skip published lists
+  of subreddits — member counts and rules go stale.
+- **Hacker News (Show HN):** only for something people can try now — no
+  landing pages, sign-up pages, newsletters or blog posts (those are
+  regular submissions), ideally no sign-up barrier, nothing quickly
+  generated. Title `Show HN: [name] – [what it does]`, no marketing
+  adjectives; stay in the thread. Never ask friends to upvote or comment.
+- **Developer blogs (dev.to, Hashnode, Medium):** write the technical
+  how-it-works post (stack, the hard bug, the numbers). Before republishing
+  your own post there, read the syndication rule in
+  [seo/crawling-indexing.md](../seo/crawling-indexing.md#duplicates-and-canonicalization):
+  a canonical on the copy is only a hint.
+- **LinkedIn groups, Discord and Slack communities:** ask the admin first,
+  post in the channel meant for sharing, and spend more time helping than
+  posting. LinkedIn is distribution, not a second copy of a page.
+- *(practitioner)* **Indie Hackers:** a milestone with real numbers and
+  what didn't work beats a launch announcement. **Product Hunt:** posted
+  from a personal account; worth it once you have an audience to bring on
+  the day, not on day one. Ask people to try and comment, never to upvote.
+- **Short video** (YouTube, TikTok, X) showing the product working, with
+  the name on screen.
 
 ## Community
 
@@ -408,5 +477,13 @@ Shawn (Composio/treg), "How to Copy CalAI's UGC Playbook",
 `https://x.com/shawnbuilds/status/2108125367370486060` (read 2026-10-12;
 creator-selection ratio only — the post sells treg and its figures are
 unsourced).
+
+Ethan (@ethanplusai), new-domain launch guide,
+`https://x.com/ethanplusai/status/2130649166414336263` (read 2026-12-09) —
+forums and launch sites, X details; its subreddit list is not kept (member
+counts and rules date fast). X filters and weights checked against
+`https://github.com/xai-org/x-algorithm` (README and `home-mixer/`, read
+2026-12-09); Show HN rules against
+`https://news.ycombinator.com/showhn.html` (read 2026-12-09).
 
 Re-read when this file is more than a year old.

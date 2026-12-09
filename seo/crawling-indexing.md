@@ -23,11 +23,23 @@ pre-ship checklist are in [overview.md](overview.md).
   tens of thousands that change daily (Google's guidance as summarised).
 - *(practitioner)* Request indexing once per new URL; asking again doesn't
   speed it up. Still not indexed after a few weeks: diagnose, don't resubmit.
+  On a new site, request the home page first, then the most important
+  pages; requests have a daily quota.
 - **Triage the Page Indexing report, don't panic at it.** *(practitioner)*
   Export "Why pages aren't indexed" and group the URLs by reason. Most of it
   is normal — redirects, pages you chose to exclude, duplicates pointing to
   their canonical. Only pages a customer should land on need a fix; check
-  each by hand before changing anything.
+  each by hand before changing anything. **Discovered – currently not
+  indexed** means Google knows the URL but hasn't crawled it yet: patience
+  and internal links. **Crawled – currently not indexed** means it crawled
+  the page and chose not to index it: a quality or duplication question
+  about that template.
+- **Crawl stats** (Search Console → Settings) shows crawl requests,
+  response codes, file types and Googlebot type. *(practitioner)* On a new
+  site the question is whether Googlebot keeps coming back and spends its
+  requests on the templates that matter, not on parameters and `404`s. In
+  server logs, verify a crawler against the IP ranges its company
+  publishes; user-agent strings can be faked.
 
 ### robots.txt vs `noindex` — they are not interchangeable
 - **robots.txt controls crawling, not indexing.** A disallowed URL can still be
@@ -74,6 +86,11 @@ pre-ship checklist are in [overview.md](overview.md).
   year or build time.
 - Submit via Search Console's Sitemaps report or a `Sitemap:` line in
   robots.txt. Submission is a hint, not a guarantee.
+- *(practitioner)* SHOULD split a sitemap **per template** (products,
+  articles, locations) under one sitemap index, and submit each child in
+  Search Console. The Page Indexing report filters by sitemap, so you see
+  one template at 90% indexed and another at 20% instead of one blended
+  number.
 - Image, video and news sitemap extensions exist for media-heavy sites.
 
 ### Duplicates and canonicalization
@@ -88,10 +105,23 @@ pre-ship checklist are in [overview.md](overview.md).
   links). Link internally to the canonical URL.
 - DON'T canonicalize with robots.txt, the URL removal tool, `noindex`, or a URL
   fragment.
+- **Syndicated copies** (Medium, dev.to, Hashnode, a partner's site):
+  Google does not recommend `rel="canonical"` to avoid duplication with
+  syndication partners, because the pages are often very different; the
+  most effective fix is for the partner to block indexing of its copy.
+  Where you can't make the platform `noindex`, a cross-domain canonical is
+  only a hint. *(practitioner)* So publish on your own domain first, wait
+  until it is indexed, keep your version the most complete, and link to
+  the original in the copy's first line — or write a different, shorter
+  angle per platform instead of a copy, which is safer on a new domain.
 - Google prefers **HTTPS** as canonical unless undermined by an invalid
   certificate, insecure dependencies, HTTPS→HTTP redirects, a canonical pointing
   to HTTP, or a certificate for the wrong host. Redirect HTTP→HTTPS; HSTS helps.
-- Pick one host variant (`www` or apex) and 301 the others to it.
+- Pick one host variant (`www` or apex) and 301 the others to it **in one
+  hop**: `http://`, the other host and the other trailing-slash form each
+  go straight to the final URL. Check with `curl -sI` on each variant —
+  one `301`, then a `200`. *(practitioner)* Chains of two or three
+  redirects are the most common fault on new builds.
 - **Pagination:** each paginated page has its own self-referencing
   canonical — never canonicalise page 2+ to page 1. Skip `rel="next/prev"`;
   Google stopped using it in 2019.
@@ -240,6 +270,12 @@ Google Search Central, `https://developers.google.com/search/docs/` (read
 `https://x.com/nicholasdulait/status/2108212094214529135`). Indexing-report
 triage: Nicholas Dulait, "Ultimate Claude Opus 5.5 Starter Pack For SEO",
 `https://x.com/nicholasdulait/status/2110275229108818335` (read 2026-10-15).
+
+Syndication: `crawling-indexing/canonicalization-troubleshooting` (read
+2026-12-09). One-hop host redirects, sitemaps per template, crawl stats,
+home page first: Ethan (@ethanplusai), new-domain launch guide,
+`https://x.com/ethanplusai/status/2130649166414336263` (read 2026-12-09) —
+a 60-step launch guide; its practitioner rules are marked as such.
 
 Google crawling docs, `https://developers.google.com/crawling/docs/`:
 `robots-txt/robots-txt-spec` (group precedence, `5xx` handling) and

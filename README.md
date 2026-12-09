@@ -22,7 +22,7 @@ Badges count the decisions a file records where sources disagreed.*
 | SEO | [seo/appearance.md](seo/appearance.md) | How pages look in results: titles, snippets, video, structured data (incl. retired features) |
 | SEO | [seo/ai-search.md](seo/ai-search.md) | Google's AI features; AI crawler tokens; how assistants pick sources; measuring citations |
 | SEO | [seo/local.md](seo/local.md) | Local businesses: map pack vs results vs AI, profile, reviews, citations, site structure, regulated industries, measuring |
-| Marketing | [marketing/content.md](marketing/content.md) | Brand and content: future demand and positioning, founder vs brand accounts, copy thinking and writing, hooks, funnel and pillars, channels, creators, community, testing creative, content team |
+| Marketing | [marketing/content.md](marketing/content.md) | Brand and content: future demand and positioning, founder vs brand accounts, copy thinking and writing, hooks, funnel and pillars, channels, forums and launch sites, creators, community, testing creative, content team |
 | Marketing | [marketing/research.md](marketing/research.md) | Customer interviews, reviews, confidence in findings, competitor research, win-loss |
 | Marketing | [marketing/conversion.md](marketing/conversion.md) | Pages, forms and signup, popups, pricing pages, experiments, analytics and attribution |
 | Marketing | [marketing/outbound.md](marketing/outbound.md) | Outbound as a system: law baseline, offer, ICP, signals, qualify before enriching, deliverability, the email, replies, weekly tests, first customers |
