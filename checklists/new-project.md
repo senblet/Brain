@@ -144,6 +144,9 @@ From [ai/evals.md](../ai/evals.md). For products with an LLM inside.
 - [ ] Model judges are binary, one failure mode each, validated against
       expert labels.
 - [ ] A person can take over; first release to a small cohort.
+- [ ] A custom agent harness audited for outdated structure
+      (`/claude-api harness-audit`), with evals run before and after
+      ([ai/agents.md](../ai/agents.md#structure-the-model-no-longer-needs)).
 
 ## Agents
 
@@ -162,6 +165,11 @@ project beyond writing code.
       goes in.
 - [ ] Spend control: one API key per person, spend alerts before the
       invoice.
+- [ ] Prompts, skills and `CLAUDE.md` free of structure written for older
+      models — no boosters, check rituals, mandatory delegation or fixed
+      steps without a reason (`/doctor prompt-audit` in Claude Code); an
+      unattended run has a way to report problems
+      ([ai/agents.md](../ai/agents.md#structure-the-model-no-longer-needs)).
 
 ## Brand
 

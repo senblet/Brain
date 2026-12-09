@@ -46,7 +46,8 @@ In this order:
 
 1. **Give it a way to verify its own work** — a test, a build, a script
    that calls the endpoint.
-2. **Raise effort one level.**
+2. **Raise effort one level** — before adding instructions or emphasis to
+   the prompt ([agents.md](agents.md#writing-a-task)).
 3. **Move to the next model up, at a lower effort** than you used on the
    smaller one.
 
@@ -198,8 +199,8 @@ $0.02 cached against $0.80 rebuilt). A rebuild on a short chat is cheap.
   ---
   name: Explore
   description: Finds files, code, and usages across the repo and reports
-    where things are. Use for any search or "where/how is X done" question
-    before reading or editing code.
+    where things are. Use for searches that span many files or
+    directories; for one known file or a single grep, search directly.
   tools: Read, Grep, Glob, Bash
   model: haiku
   ---
@@ -209,7 +210,10 @@ $0.02 cached against $0.80 rebuilt). A rebuild on a short chat is cheap.
   ```
 
   The same pattern fits a test or log reader: read-only tools, `model:
-  haiku`, report only what failed and where.
+  haiku`, report only what failed and where. The description says when the
+  agent is worth it rather than routing every search to it: a standing
+  "use for any search" line is mandatory delegation, which costs more for
+  no gain ([agents.md](agents.md#structure-the-model-no-longer-needs)).
 - **Many cheap workers under one strong lead** pay off on broad, splittable
   work (an Opus lead with up to 25 Sonnet workers cost about a third less
   than Opus alone on a large code search, same score); skip it for one
@@ -264,5 +268,12 @@ prompt caching", `https://code.claude.com/docs/en/prompt-caching`, with the
 Faster", `https://x.com/choopyplug1/status/2119833611499127166` (read
 2026-11-12; status line script, audit prompt and cost example from the
 post, every rule checked against the docs).
+
+Explore description and "raise effort before adding instructions": Lance
+Martin (Anthropic), "Unhobbling agent harnesses",
+`https://claude.dev/blog/unhobbling-agent-harnesses/`, with "Prompting
+Claude Fable 5.2" on standing delegation lines,
+`https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2`
+(read 2026-12-09).
 
 Re-read when this file is more than six months old.
