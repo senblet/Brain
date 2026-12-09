@@ -37,6 +37,9 @@ guardrails — see [agents.md](agents.md).
 
 ## Topologies
 
+- **Before fixing roles in a graph,** check that one agent with skills
+  can't do the job, and split by the context each part needs, not by job
+  titles ([agents.md](agents.md#structure-the-model-no-longer-needs)).
 - **Fan out** independent work (N files, N sources, N routes) instead of
   chaining it. Each subagent carries its own context; only its result comes
   back, so the run can hold far more than one context could.
@@ -67,7 +70,12 @@ guardrails — see [agents.md](agents.md).
 
 The value of a graph is less "more agents" than the structure around them
 that produces confidence. A verifier sits on the edge and tries to kill each
-finding before it reaches the answer.
+finding before it reaches the answer. It checks findings — finished output —
+never each step or tool call along the way. **Decided:** Anthropic measured
+a reviewer on every tool call at ~89% more cost for no accuracy gain and
+now advises one check on finished work; the verifiers below stay because
+they judge findings about to enter the answer, while per-step review
+stages are dropped.
 
 - **Adversarial verify:** N independent skeptics per finding, each told to
   refute it and to default to "refuted" when unsure; keep it only if a
@@ -107,7 +115,10 @@ finding before it reaches the answer.
 - MUST dedupe new findings against **everything seen**, not only against
   confirmed results. Otherwise rejected findings come back every round, the
   loop never runs dry, and it pays to rediscover the same dead ends.
-- Put a hard cap or a budget guard on every loop.
+- Put a hard cap or a budget guard on every loop, sized for the task and
+  the model, and tell the agents what it is: a budget they can't see, or
+  one too small, makes them misjudge or stop early
+  ([agents.md](agents.md#structure-the-model-no-longer-needs)).
 
 ## Cost
 
@@ -153,6 +164,11 @@ workflow, a save keybinding) could not be verified and are left out.
 
 Claude Code's built-in workflow-authoring reference and Workflow tool
 description, as shipped in Claude Code (read 2026-10-12).
+
+Lance Martin (Anthropic), "Unhobbling agent harnesses", claude.dev,
+`https://claude.dev/blog/unhobbling-agent-harnesses/` (read 2026-12-09) —
+verify finished findings only, fixed roles, visible budgets. Toy benchmark;
+numbers illustrative.
 
 Claude Code changes monthly; re-read when this file is more than six months
 old.

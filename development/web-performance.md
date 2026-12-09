@@ -75,8 +75,10 @@ separate.
 
 ## Running it with agents
 
-- Fan out **read-only**: one subagent per group above, each listing the
-  file and page every issue affects, without editing. Give the database
+- The groups above are independent: tell the agent it can fan them out as
+  **read-only** subagents, each listing the file and page every issue
+  affects, without editing — offered, not required
+  ([ai/agents.md](../ai/agents.md#structure-the-model-no-longer-needs)). Give the database
   group more reasoning effort — it has to read queries and choose indexes.
   Then fix from their lists in one pass and measure again
   ([ai/agent-workflows.md](../ai/agent-workflows.md)).

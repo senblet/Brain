@@ -2,20 +2,22 @@
 
 The general rules for putting an AI agent on real work: what it reads, how a
 task is written (including classifying at volume), when to use an agent
-instead of plain automation, what it may do on its own, the ways it reliably
-fails, coding with agents, writing skills, long-running goals, scheduled
-loops, and rollout. Domain files add only what is specific to them:
+instead of plain automation, what it may do on its own, how much structure
+to put around the model, the ways it reliably fails, coding with agents,
+writing skills, long-running goals, scheduled loops, and rollout. Domain files add only what is specific to them:
 [marketing/agents.md](../marketing/agents.md) (marketing agents),
 [operations/agency.md](../operations/agency.md) (studio operations),
 `seo/` (SEO publishing). For orchestrating many agents in one run, see
 [agent-workflows.md](agent-workflows.md). The studio's `claude-code-loop`
 template applies the same ideas to code.
 
-**Tags:** as in the [README](../README.md#how-notes-are-written). All
-practitioner consensus (read 2026-10-12 to 2026-10-15), not vendor
-documentation; kept
-because the sources agree with each other and with what the loop templates in
-this workspace already learned.
+**Tags:** as in the [README](../README.md#how-notes-are-written). Mostly
+practitioner consensus (read 2026-10-12 to 2026-10-15), kept because the
+sources agree with each other and with what the loop templates in this
+workspace already learned. The exception is
+[Structure the model no longer needs](#structure-the-model-no-longer-needs)
+and the task template, which follow Anthropic's own guidance and docs
+(vendor documentation) and win where the two disagree.
 
 ---
 
@@ -67,12 +69,12 @@ it MUST NOT follow them, and it notes any it finds.
 One job per prompt, with an end the model can check:
 
 ```
-ROLE:        one job, and what it must never do
+GOAL:        one job, the outcome wanted, and why it matters
 INPUTS:      the exact records it reads
-WORKFLOW:    numbered steps
-OUTPUT:      fixed sections
-TERMINATION: stop when every item is covered or marked "not in the data";
+DONE WHEN:   every item is covered or marked "not in the data";
              never guess to fill a gap
+LIMITS:      what it must never do; the real time and spend it has
+OUTPUT:      fixed sections
 ```
 
 - MUST give the agent a way to say it doesn't know: **"not in the data"**,
@@ -80,8 +82,29 @@ TERMINATION: stop when every item is covered or marked "not in the data";
   plausible.
 - SHOULD require it to cite the record (file, line, quote) behind every
   finding.
-- The termination line turns "be accurate" into a condition the model can
+- The done-when line turns "be accurate" into a condition the model can
   check.
+- **Give the goal and the reason, not the steps.** Write steps only where
+  their order or completeness matters (research in two steps, below; a
+  legal checklist). A rule you keep says when it applies and why: "match
+  the surrounding code's comment density" beats "avoid comments", which is
+  wrong in a codebase full of docstrings. **Decided:** this template used to
+  carry a `WORKFLOW: numbered steps` line (practitioner sources);
+  Anthropic's guidance says fixed steps now cap what the model finds on its
+  own, and Claude Code cut over 80% of its system prompt, many fixed rules
+  included, with no measured loss — vendor guidance with data wins over
+  practitioner habit.
+- **DON'T add boosters** — "IMPORTANT", "CRITICAL", "be extra careful" —
+  or "double-check your work". They are an uncalibrated effort signal; set
+  effort instead ([models.md](models.md#start-here)), and if work looks
+  shallow, raise effort before adding instructions. The brain's MUST /
+  SHOULD tags rank rules for the reader; copied into a prompt, write the
+  rule plainly with its reason.
+- **DON'T ask the model to write out its reasoning** or think in tags.
+  Models with built-in thinking reason between tool calls on their own,
+  and on Opus 5.5 such a prompt may be declined (`reasoning_extraction`).
+  Asking for a deliverable — a list of possible causes, a short
+  explanation of the answer — is fine.
 - Keep every task in one editable place, with name, input and output at the
   top — under version control, so every change has a history. Work you repeat
   becomes a reusable, versioned skill rather than a prompt pasted again.
@@ -198,6 +221,62 @@ results somewhere the agent can read.
 - **Client data:** on a personal plan, MUST turn off training on your chats
   before any client file goes in, and check the plan's data terms first.
 
+## Structure the model no longer needs
+
+Harness structure added to patch older models — checking rituals, review
+steps, fixed processes, mandatory delegation — now often adds cost without
+adding results. Guardrails above are not in this group: limits that
+enforce a boundary stay. Anthropic's article measured each pattern on a toy
+support-desk benchmark it planted the problems in itself, so treat its
+numbers as illustrative. It is about Opus 5 / Fable 5 and later; a smaller
+model at low effort may still need a line (Sonnet 5.5's docs give one for
+skipped test runs) — keep such a line where your own runs show the gap.
+
+- **Check the finished work, not each step.** One check on the finished
+  output against clear completion criteria — tests, a build, the measured
+  number, `/goal` in Claude Code. Send specific failures back and cap the
+  retries. DON'T add re-check rituals or a reviewer on every step or tool
+  call: on the benchmark a "look the order up again" ritual raised cost
+  ~23% and a per-call reviewer ~89%, with no accuracy gain. **Decided:**
+  the brain says checking belongs in a separate context, and the vendor
+  says Opus 5+ checks its own work unasked — both hold: no checking lines
+  in the prompt, and an independent check stays, on the finished output
+  only.
+- **General tools over narrow ones.** Prefer tools with a simple interface
+  and wide use (shell, SQL, git) to many overlapping single-purpose tools;
+  a narrow tool decides in advance what the agent can do. Keep a narrow
+  tool when it enforces a boundary (draft-only email) or testing shows it
+  helps. In Anthropic's Fermat proof work, swapping a coordination
+  platform for git and a shared SQL database finished faster on a third of
+  the output tokens.
+- **Offer delegation, don't mandate it.** Say when subagents are worth it
+  (parallel work, isolated context, verbose reading —
+  [models.md](models.md#mixing-models)); let the model split work by the
+  context each part needs. DON'T require delegation or fix subagent roles
+  that mirror an org chart: requiring a fact-finding specialist instead of
+  offering one cost ~55% more, and across several enterprise deployments
+  one agent using skills often beat a predefined specialist team. When
+  migrating to a new model, find the lines in prompts, skills and agent
+  files that tell it to delegate.
+- **Show the real limits.** Tell the agent the time and tokens it really
+  has and keep the count visible (e.g. `elapsed 340s / 1200s` on each
+  turn), and say whether to finish fast or use what is there. DON'T show
+  a budget too small for the task: with a visible 6,000-token countdown
+  for 12 tickets, it stopped and wrote hand-off notes, resolving 41% of
+  late tickets against 100% at 40,000. A large token budget in the prompt
+  can raise spend on Fable 5.2 (its docs: test without one). Keep hard
+  limits in code as the backstop. If it stops early, name the kinds of
+  stop to avoid, and keep the approvals it needs.
+- **Remove what is outdated, and measure.** When the model changes, audit
+  the instructions: in Claude Code, `/doctor prompt-audit` flags lines
+  written for older models, missing files and contradictions across
+  `CLAUDE.md` and skills; for a custom harness, the article gives
+  `/claude-api prompt-audit` (prompts, tool descriptions, skills) and
+  `/claude-api harness-audit` (the harness code). Run evals before and
+  after and compare score and cost ([evals.md](evals.md#datasets-and-ci)).
+  Claude Code itself cut over 80% of its system prompt for Opus 5 and
+  Fable 5 with no measurable loss on its coding evals.
+
 ## Known failure modes
 
 - **Fills blanks.** Asked for a field it can't know — a search volume, a
@@ -212,10 +291,12 @@ results somewhere the agent can read.
 - **Makes irreversible calls.** It will suggest deleting substantial pages.
   Deletes, redirects and config changes go through a human or are blocked in
   code.
-- **Verifies its own work too kindly.** Checking belongs in a separate
-  context that sees only the output (see
-  [agent-workflows.md](agent-workflows.md#verification-is-the-point)). The
-  author doesn't decide which review findings count.
+- **Verifies its own work too kindly.** The check that counts runs in a
+  separate context that sees only the finished output (see
+  [agent-workflows.md](agent-workflows.md#verification-is-the-point)), not
+  as a "double-check" line in the prompt
+  ([above](#structure-the-model-no-longer-needs)). The author doesn't
+  decide which review findings count.
 - **Wrong output, wrong input.** Check the inputs first: an example template
   containing "Sprint 5" made one agent invent sprint numbers; a board with no
   status field made it infer "done" from end dates.
@@ -304,8 +385,13 @@ condition — applied to one number.
   or skip tests, to hit the number — left long enough, it will try. No
   deploys, no data deletion, no secrets. Doubts go into a questions file
   while it works on something else.
-- **A stop condition:** a turn or time cap after which it stops and writes
-  down where it is stuck.
+- **A stop condition:** a turn or time cap, shown to the agent as it works
+  ([real limits](#structure-the-model-no-longer-needs)), after which it
+  stops and writes down where it is stuck.
+- **In Claude Code, `/goal <condition>`** keeps the session working until a
+  separate model judges the condition met or impossible. That model reads
+  only the transcript, so write the condition as something the agent's own
+  output can show ("all tests in `test/auth` pass").
 
 ## Scheduled loops
 
@@ -320,6 +406,10 @@ Work that runs on a schedule without anyone watching:
   anomalies are flagged, never self-corrected.
 - **Report only exceptions.** No flags means no message; a person hears
   only about what needs them.
+- **SHOULD give it a way to report problems** with its task or
+  environment — a tool or a file for a missing file, a credential that
+  fails, a tool that fails without an error. Kept reports show harness
+  problems nobody would otherwise see.
 - Every run ends with one line in a log (date, target, result, note), so
   the next run knows what happened; the output is a file, not a chat reply.
 - Delete loops whose output nobody acts on.
@@ -375,8 +465,21 @@ classifying at volume.
 
 Voxyz (@Voxyz_ai), goal-loop template quoted in
 `https://x.com/voxyz_ai/status/2110083153930920113` (read 2026-10-14) —
-long-running goals. The post names a Claude Code `/goal` command; not
-verified here, so the pattern is written tool-neutral.
+long-running goals. The `/goal` command it names is now checked against
+"Keep Claude working toward a goal", `https://code.claude.com/docs/en/goal`
+(read 2026-12-09).
+
+Lance Martin (Anthropic), "Unhobbling agent harnesses", claude.dev
+(2026-12-08), `https://claude.dev/blog/unhobbling-agent-harnesses/` (read
+2026-12-09) — structure the model no longer needs, the task template's
+goal-not-steps rule, boosters. Vendor article; its benchmark is a toy with
+problems the vendor planted. Checked against Anthropic's prompting docs,
+`https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices`
+and the Opus 5.5, Sonnet 5.5 and Fable 5.2 pages beside it (over-verification,
+time signals, `reasoning_extraction`, delegation and token budgets), and
+"Best practices for Claude Code", `https://code.claude.com/docs/en/best-practices`
+(`/doctor prompt-audit`, IMPORTANT won't fix an ignored line) (read
+2026-12-09). The `/claude-api` audit commands are from the article only.
 
 undefinedKi, "How to build a one-person marketing agency with AI",
 `https://x.com/undefinedki/status/2111804964334883320` (read 2026-10-19;
