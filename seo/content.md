@@ -129,6 +129,18 @@ From SEO consultants and practitioner repos (read 2026-10-12 to
 2026-10-15); consistent with Google's guidance but not from it. The same
 applies to the three sections after it.
 
+- **Order on a new domain** *(practitioner)*: first a brand site of about
+  five pages (home, product or service, pricing, about, one page showing it
+  working; home title = brand + what it is) and nothing more until the
+  home page is indexed and the brand regex in Search Console shows
+  impressions ([overview.md](overview.md#monitoring)). Then about ten
+  commercial pages, each saying in the first screen what it is, who it's
+  for and what it costs, with one call to action, linked from the pages
+  that already get brand traffic. Then supporting guides built from the
+  question queries below and the pages' positions-11–30 queries, each
+  linking up to its commercial page. [Programmatic
+  pages](#page-types-programmatic-and-comparison-practitioner) last, one
+  sitemap for the template, watching its indexed ratio.
 - **Read intent off the results page.** Search the keyword and look at what
   ranks: blog posts and a definition box mean informational; service,
   category and landing pages mean commercial. A young site SHOULD start on
@@ -158,7 +170,9 @@ applies to the three sections after it.
 - **Mine your own question queries** *(practitioner)*. In Search Console →
   Performance, set the date range to the last 16 months and filter queries
   two ways: the custom regex `^(?:\S+\s+){7,}\S+$` (eight words or more),
-  and the question words (how, what, why — in the site's language). They
+  and the question words, e.g. `^(who|what|why|how|when|where|is|can|does)\b`
+  in the site's language (Search Console uses RE2: it matches anywhere
+  unless anchored and ignores case by default). They
   give real questions word for word. Judge each one like any other
   candidate. If the page that ranks for a question doesn't answer it, answer
   it in the first lines. **Decided:** the source reads many impressions and
@@ -425,5 +439,8 @@ operationalise Google's guidance:
   question-query mining and the branded-search check. Promotes the author's
   tool; its `llms.txt`, multi-platform keyword and test-page-on-other-hosts
   advice is not adopted.
+- Ethan (@ethanplusai), new-domain launch guide,
+  `https://x.com/ethanplusai/status/2130649166414336263` (read 2026-12-09) —
+  new-domain page order and the RE2 question regex.
 
 Google updates these pages; re-read them when this file is more than a year old.

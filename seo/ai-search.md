@@ -69,6 +69,16 @@ pre-ship checklist are in [overview.md](overview.md).
   "%{http_code}" https://site/` catches blocks by user-agent string; a
   `200` doesn't prove the real crawler gets through, since bot rules can
   check IP addresses too. The CDN's security log is the proof.
+- **DON'T set Cloudflare's Training control to Block** on a site that
+  wants search traffic. Since 2026-09-15, Block and "Block on pages with
+  ads" also apply to mixed-use crawlers — `Googlebot`, `Bingbot`,
+  `Applebot` — so one toggle can cut the site out of Google and Bing.
+  To opt out of training, choose **Disallow AI Training**, which publishes
+  a no-training preference in `robots.txt` and keeps accountable crawlers
+  allowed for search. Bing does not honour that preference yet (planned
+  for early 2027, per Cloudflare). New domains onboarded since that date
+  get defaults that block Training and Agent bots on pages with ads; read
+  all three settings (Search, Agent, Training) before launch.
 - **DON'T** add a blanket "block AI bots" robots.txt group. Blocking search
   crawlers (`Googlebot`, `OAI-SearchBot`) costs visibility. Blocking training
   crawlers (`GPTBot`, `Google-Extended`) is a business decision for the site
@@ -153,7 +163,13 @@ and from practitioner sources (mostly French data, 2026; read 2026-10-12 to
   documentation): its search is reported to lean on Bing's index. Claim the
   Bing Places listing and verify the site in Bing Webmaster Tools — cheap
   insurance: import from Search Console, submit the sitemap, turn on
-  IndexNow. Its query data also fills gaps in Search Console
+  IndexNow. IndexNow: host a key (8–128 letters, digits or dashes) as
+  `/<key>.txt` containing the key, then ping the API whenever a page is
+  added, updated or deleted; one ping reaches the participating engines
+  (Bing, Yandex, Seznam, Naver and others) and one `POST` carries up to
+  10,000 URLs. Google doesn't take part, so it replaces neither the
+  sitemap nor Search Console. Bing's query data also fills gaps in Search
+  Console
   ([content.md](content.md#improving-existing-pages-practitioner)).
 - Nothing above changes Google's position: no `llms.txt`, no special markup
   ([overview.md](overview.md#things-not-to-spend-time-on-skip)).
@@ -175,6 +191,12 @@ and from practitioner sources (mostly French data, 2026; read 2026-10-12 to
   rate, so 3–5 runs stand, and the question count follows how many real
   buyer questions you have.
 - Under about 100 AI visits a month, report counts, not percentages.
+- SHOULD give AI referrals their own channel in GA4: a custom channel
+  group "AI assistants" where Source matches a regex such as
+  `.*(chatgpt|openai|perplexity|copilot|gemini|claude).*`, placed above
+  Referral so it is evaluated first. Google's own AI Overviews and AI Mode
+  clicks don't show there; they are in Search Console's Generative AI
+  report ([overview.md](overview.md#monitoring)).
 - **Bing Webmaster Tools' AI Performance report** lists the queries where
   Bing's AI answers (Copilot) cited your site — the closest thing to free,
   first-party citation data (practitioner).
@@ -243,6 +265,13 @@ Claude-made synthesis of 66 practitioner articles, 48 skills and 14 repos,
 crediting @denohawari, @VengeonsP, @alexteillet, @louisfoweraker and
 i365dev/awesome-seo. Mostly repeats this folder; its numbers are the
 original authors', not re-checked.
+
+Cloudflare, "Have it both ways",
+`https://blog.cloudflare.com/accountable-mixed-use-ai-crawlers/`, and the
+2026-07-01 AI traffic options changelog (both read 2026-12-09), checked
+after Ethan (@ethanplusai), new-domain launch guide,
+`https://x.com/ethanplusai/status/2130649166414336263` (read 2026-12-09),
+which also gave the IndexNow details and the GA4 channel group.
 
 Cloudflare: `https://developers.cloudflare.com/bots/get-started/bot-fight-mode/`
 and `https://developers.cloudflare.com/bots/additional-configurations/managed-robots-txt/`
