@@ -57,14 +57,22 @@ table says what each file covers.
 1. Work out what this project is from its README, CLAUDE.md/AGENTS.md
    and code: public site or app behind a login, own product or client
    work, marketplace or not, local business or not, does it send email,
-   does it contain an LLM feature, do agents publish or edit anything.
+   does it contain an LLM feature, do agents publish or edit anything,
+   does it run several agents or models, does it make video, does it
+   publish content or run marketing.
 2. Pick the brain files that apply to that profile and read each one in
    full. seo/overview.md if it has public pages; design/frontend.md and
    development/web-performance.md for any frontend; marketing/conversion.md
    if people sign up or pay; product/ for our own products;
    product/marketplaces.md for two-sided ones; ai/evals.md if a model
-   answers users; ai/agents.md if agents do work here; marketing/outbound.md
-   if it sends cold email; seo/local.md for a local business.
+   answers users; ai/models.md if it calls Claude or is built with Claude
+   Code; ai/agents.md if agents do work here; ai/agent-workflows.md if
+   several agents or models work together; marketing/outbound.md if it
+   sends cold email; marketing/content.md and marketing/research.md if it
+   publishes content or needs customer research; marketing/agents.md if
+   agents run marketing; development/video-with-code.md if it makes video;
+   seo/local.md for a local business. Skip operations/ (studio-level) and
+   ai/skill-libraries.md (a reference, not rules to audit).
 3. Audit the project against those files. For every MUST and DON'T,
    check whether the project complies and say where. For SHOULD, judge
    whether it is worth doing here.
