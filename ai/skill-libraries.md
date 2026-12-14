@@ -218,6 +218,28 @@ table — edits stay on the main model
 ([models.md](models.md#mixing-models)). It doesn't change the built-in
 Explore subagent; add the `Explore` file from that section too.
 
+## Motion and Remotion skills
+
+Found in a list of 14 animation repos (`https://x.com/nikosolenne/status/2132251194533822661`,
+read 2026-12-14); the post gives no method, so only these three were read
+(READMEs, the Remotion skill files, its licence page). The rules are in
+[design/frontend.md](../design/frontend.md#motion) and
+[development/video-with-code.md](../development/video-with-code.md#remotion-the-off-the-shelf-version).
+
+| Use | Repo |
+|---|---|
+| **Try** | `motiondivision/motion` (MIT) — its README offers a free MIT agent skill, `npx motion-ai` (source `motiondivision/ai-kit`), an MCP server at `mcp.motion.dev` (docs and example search, no account) and `llms.txt`. Install the skill in one Vue project and keep it only if the code it writes beats plain CSS. The Vue package is the separate `motiondivision/motion-vue` (MIT). Motion+ is paid: skip |
+| **Try inside a Remotion project only** | `remotion-dev/skills` — Remotion's own skills (`npx remotion skills add`): a router, create, markup, studio, render, captions, maps, docs, upgrade. **GitHub shows no licence file**: use them through Remotion's CLI, don't copy them into other repos. Remotion itself is free for individuals and companies of up to 3 people, paid above that (per-seat Creators, per-render Automators); check which applies before client work |
+| **Library, no skill** | `juliangarnier/anime` (MIT, v5) — no agent skill; docs at animejs.com |
+
+**Not adopted** (judged from GitHub metadata only, not read): `airbnb/lottie-web`
+(needs After Effects exports; last push 2025-09), `CreateJS/TweenJS` (2023),
+`motion-canvas` (last push 2026-07), `gifenc` (2024), `ManimCommunity/manim`
+(Python maths animation), `lume` (3D elements), `konvajs/konva` and
+`jonobr1/two.js` (canvas drawing; Konva's licence reads as non-standard),
+`shifty` and `ola` (tweening that Motion and anime.js already cover),
+`flohoeller/affectui` (React components for agent UIs; our stack is Vue).
+
 ## Video with code
 
 Several repos show films made by an agent writing code instead of using a
@@ -245,6 +267,8 @@ video model; the method is in
 - `https://github.com/GoogleChrome/modern-web-guidance`, shared via
   `https://x.com/ChromiumDev/status/2121339675667309047` (read 2026-11-15);
   announcement and docs on `developer.chrome.com/blog/modern-web-guidance-v1`.
+- The animation repos above, from `https://x.com/nikosolenne/status/2132251194533822661`
+  (read 2026-12-14).
 - The nine SEO repos above, listed in TheoAGI's "The only SEO/GEO article
   you need", `https://x.com/theoagi/status/2120163220312699025` (read
   2026-11-11).
