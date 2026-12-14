@@ -146,6 +146,26 @@ keeps its lines, icons and labels — several rules below would hurt it.
   once.
 - Don't fade the hero in from invisible — it delays the main content (LCP).
   Reveal two or three sections, not every block.
+- **CSS and native first, a library second.** SHOULD use CSS transitions,
+  scroll-driven animations and view transitions
+  ([Native components](#native-components-apps-too)). Add a JS library only
+  for what CSS can't do cleanly: springs, gestures, layout transitions,
+  scroll-linked timelines, staggered sequences. Both libraries below are MIT
+  and active; the claims are from their own READMEs, not measured here, and
+  each one's bundle cost needs the check in
+  [web-performance.md](../development/web-performance.md).
+  - **Vue components in the house stack:** Motion for Vue, `motion-v`
+    (`motiondivision/motion-vue`; it mirrors Motion for React's
+    `motion.div` component). Its docs, MCP server and agent skill (`npx
+    motion-ai`) are listed in
+    [skill-libraries.md](../ai/skill-libraries.md#motion-and-remotion-skills).
+  - **Static pages and SVG, no framework:** anime.js v5 (`animejs`):
+    `animate()` with `stagger()`, on CSS, SVG, HTML and Canvas targets.
+    Fits a static page like `studio-atlas` (our judgement).
+  - Every call stays inside the reduced-motion MUST above. Neither README
+    says how it behaves under the setting; test it.
+  - DON'T add a second animation library to a project that has one, and DON'T
+    use Motion+ (paid) examples without a licence.
 - Durations: press 100–160 ms, hover 150–200 ms, menus 150–250 ms, dialogs
   250–450 ms, reveals 500–900 ms; exits ~70% of the entry. Ease-out to enter
   and leave, ease-in-out for travel, never ease-in for UI. Nothing that fires
@@ -242,5 +262,10 @@ found through `https://x.com/ChromiumDev/status/2121339675667309047` (read
 2026-11-15) — the *Native components* section and the light-and-dark rule.
 Google's own list, from its own evals; the replacements are web-platform
 features, not measured gains.
+
+Motion (`motiondivision/motion`, `motion-vue`) and anime.js
+(`juliangarnier/anime`) READMEs, read 2026-12-14, found through
+`https://x.com/nikosolenne/status/2132251194533822661` — the library rule
+under *Motion*. Vendor descriptions; no performance measured.
 
 Re-read when this file is more than a year old.

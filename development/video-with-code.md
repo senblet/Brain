@@ -81,6 +81,21 @@ script compares each visual hit with its cue (aim for 0 ms).
 - Every on-screen text stays up long enough to read (a check can list the
   text visible at each instant).
 
+## Remotion, the off-the-shelf version
+
+Remotion (React) is this pipeline as a framework: its skills (read
+2026-12-14; verdict in
+[skill-libraries.md](../ai/skill-libraries.md#motion-and-remotion-skills))
+state the same core rule. Drive every animation from `useCurrentFrame()`
+and `interpolate()`; CSS `transition`, CSS `animation` and Tailwind
+animation classes don't render correctly in it and must be rewritten. Get
+`fps` from `useVideoConfig()` for every seconds-to-frames calculation, keep
+`useCurrentFrame()` in the smallest component that needs it, and render only
+when asked (preview in Studio first). Licence: free for individuals and
+companies of up to 3 people, paid above that — check before client work.
+Use it when the film is a React/Tailwind scene or a product video inside a
+web app; keep the hand-rolled `render(t)` page for everything else.
+
 ## Assets and licences
 
 - Only CC0, CC BY or OFL material, each credited with source and licence;
@@ -102,6 +117,10 @@ Read 2026-11-04, via RodmanAi's list,
 `https://github.com/yihui-dev/awesome-opus5-5-videos` (MIT) ·
 `https://github.com/athemeroy/awesome-claude-5-5-videos` (CC BY 4.0) ·
 `https://github.com/joeseesun/opus-video-prompts` (no licence).
+
+Read 2026-12-14, via `https://x.com/nikosolenne/status/2132251194533822661`:
+`https://github.com/remotion-dev/skills` (skills files) and
+`https://www.remotion.dev/docs/license/pricing` (free-licence terms).
 
 Tooling here moves monthly; re-read when this file is more than six months
 old.
