@@ -31,6 +31,13 @@ keeps its lines, icons and labels — several rules below would hurt it.
 - **Don't ask an agent to invent a look** — it returns the category default.
   Give it two or three concrete directions to choose from and have it say in
   one line why it chose one.
+- **Give it references, not adjectives** *(practitioner)*. The two or three
+  directions come from real examples: component and block galleries,
+  interaction collections, animated backgrounds. Study them for structure
+  and motion; don't copy. A paid component library's code stays out of
+  client work without a licence — `hover.dev`, for instance, is React +
+  Tailwind (our stack is Vue) and forbids redistribution, so it is a look
+  reference only.
 - Tell the agent which imagery really exists (own photos, real UI, nothing)
   before it plans the layout.
 - **Write the whole copy deck as plain text before markup**, every section
@@ -131,6 +138,12 @@ keeps its lines, icons and labels — several rules below would hurt it.
   as a real HTML fragment with believable content.
 - Meaningful pictures are `<img>`, not CSS backgrounds — backgrounds aren't
   indexed ([seo/content.md](../seo/content.md#images)).
+- **Textured backgrounds** (mesh gradients, grain, dithering, waves): SHOULD
+  be drawn in code. Paper Shaders (`@paper-design/shaders`, vanilla JS;
+  Apache-2.0; React wrapper, no Vue one) gives zero-dependency canvas
+  shaders. Pin its version — the README warns of breaking changes under
+  0.0.x. Treat it as decorative media: keep it off the LCP element, pass a
+  still frame under reduced motion, and test GPU cost on a low-end phone.
 - Decorative video: `muted loop playsinline`, a poster, `preload="metadata"`,
   hidden from assistive tech, stopped under reduced motion; keep it small —
   it competes with the LCP budget.
@@ -267,5 +280,11 @@ Motion (`motiondivision/motion`, `motion-vue`) and anime.js
 (`juliangarnier/anime`) READMEs, read 2026-12-14, found through
 `https://x.com/nikosolenne/status/2132251194533822661` — the library rule
 under *Motion*. Vendor descriptions; no performance measured.
+
+Blurr (@blurrhaus), "Your AI doesn't have bad taste. It has no references.",
+`https://x.com/blurrhaus/status/2133632281952805050` (read 2026-12-18), with
+the sites it links: `shaders.paper.design` and its GitHub README, and
+`hover.dev` (home and pricing), read the same day; `awesmos.com` and
+`orbui.dev` did not load and are not read. Vendor sites; no measurements.
 
 Re-read when this file is more than a year old.

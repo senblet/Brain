@@ -218,18 +218,18 @@
 <rect x="144" y="856" width="228" height="64" rx="8" class="card"/>
 <rect x="144" y="856" width="5" height="64" rx="2" class="s-fresh"/>
 <text x="160" y="878" class="name">frontend</text>
-<text x="160" y="896" class="small">10 cited · read 2026-10-15</text>
+<text x="160" y="896" class="small">15 cited · read 2026-10-15</text>
 <text x="160" y="911" class="small t-fresh">recheck by 2027-10-15</text>
 </g></a>
 <line x1="24" y1="944" x2="856" y2="944" class="rule"/>
 <text x="24" y="968" class="topic">Latest reads</text>
-<text x="144" y="968" class="small mono">2026-12-14</text>
-<text x="226" y="968" class="small">ai/skill-libraries · design/frontend</text>
-<text x="144" y="990" class="small mono">2026-12-09</text>
-<text x="226" y="990" class="small">ai/agent-workflows · ai/agents · ai/models · marketing/content · seo/ai-search · seo/content</text>
-<text x="226" y="1008" class="small">seo/crawling-indexing · seo/overview</text>
-<text x="144" y="1030" class="small mono">2026-11-26</text>
-<text x="226" y="1030" class="small">seo/content · seo/overview</text>
+<text x="144" y="968" class="small mono">2026-12-18</text>
+<text x="226" y="968" class="small">design/frontend</text>
+<text x="144" y="990" class="small mono">2026-12-14</text>
+<text x="226" y="990" class="small">ai/skill-libraries · design/frontend</text>
+<text x="144" y="1012" class="small mono">2026-12-09</text>
+<text x="226" y="1012" class="small">ai/agent-workflows · ai/agents · ai/models · marketing/content · seo/ai-search · seo/content</text>
+<text x="226" y="1030" class="small">seo/crawling-indexing · seo/overview</text>
 <rect x="144" y="1055" width="10" height="10" rx="2" class="s-fresh"/>
 <text x="160" y="1064" class="small">fresh</text>
 <rect x="205.0" y="1055" width="10" height="10" rx="2" class="s-soon"/>
