@@ -36,7 +36,7 @@ effect. **DON'T** = actively harmful. **Skip** = effort Google says is wasted.
 | [crawling-indexing.md](crawling-indexing.md) | Discovery, robots.txt and `noindex`, sitemaps, canonicals and pagination, redirects and migrations, status codes, JavaScript sites, URLs, international sites |
 | [content.md](content.md) | Helpful content, E-E-A-T, AI-generated content, keyword research and choosing pages (incl. comparison and programmatic pages), ads and interstitials, images |
 | [links.md](links.md) | Writing links (anchors, `rel` values) and earning them without link spam |
-| [appearance.md](appearance.md) | How pages look in results: titles, snippets, video, structured data (incl. FAQ and review markup) |
+| [appearance.md](appearance.md) | How pages look in results: titles, snippets, video, structured data (incl. FAQ and review markup); link previews when shared (Open Graph, X cards) |
 | [ai-search.md](ai-search.md) | Google's AI features, AI crawler tokens (Google, OpenAI, others), how assistants pick sources, measuring citations |
 | [local.md](local.md) | Local businesses: map pack vs results vs AI, profile, reviews, citations, site structure, regulated industries, measuring |
 
@@ -258,6 +258,9 @@ Violations can demote a page or remove a whole site. **MUST NOT:**
 - [ ] Navigation uses `<a href>` with History-API URLs; no fragment routing.
 - [ ] Descriptive anchor text; outbound paid/UGC/untrusted links qualified.
 - [ ] Every meaningful `<img>` has an `src` and descriptive `alt`.
+- [ ] Open Graph tags (`og:title`, `og:type`, `og:image` with
+      `og:image:alt`, `og:url` = canonical) and `twitter:card` +
+      `twitter:title` ([appearance.md](appearance.md#link-previews-when-shared-open-graph-and-x-cards)).
 - [ ] Structured data describes only visible content, has required
       properties, and passes the Rich Results Test.
 - [ ] Missing resources return a real `404` (or `noindex` in an SPA).

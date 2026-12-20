@@ -22,6 +22,10 @@ entirely behind a login.
 - [ ] Routing uses the History API (no `#/` URLs); links are real `<a href>`.
 - [ ] Readable, hyphenated, lowercase URLs; no session IDs in URLs.
 - [ ] Unique `<title>` and meta description per page; one clear `<h1>`.
+- [ ] Link-preview tags on every public page: Open Graph's four required
+      properties plus `og:image:alt`, and `twitter:card` + `twitter:title`;
+      one 2:1 raster image, no SVG
+      ([seo/appearance.md](../seo/appearance.md#link-previews-when-shared-open-graph-and-x-cards)).
 - [ ] Self-referencing absolute `rel="canonical"` on every indexable page.
 - [ ] Real `404` status for missing pages (or `noindex` in an SPA).
 - [ ] `robots.txt` doesn't block CSS/JS, `Googlebot` or `OAI-SearchBot`.

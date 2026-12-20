@@ -1,7 +1,9 @@
 # SEO — how pages look in results
 
 What shows in a search result and how to influence it: title links,
-snippets, other result elements, video features and structured data.
+snippets, other result elements, video features and structured data —
+plus the link preview a page gets when it is shared on social and chat
+apps (Open Graph and X cards).
 
 **Tags:** **MUST** = required for eligibility or a spam-policy line.
 **SHOULD** = best practice with real effect. **DON'T** = actively harmful.
@@ -54,6 +56,46 @@ pre-ship checklist are in [overview.md](overview.md).
 Favicon, site name, visible URL and breadcrumb, byline date, sitelinks,
 text-result image, rich attributes. Most are automatic; favicon, site name
 (`WebSite` structured data), breadcrumbs and article dates can be provided.
+
+## Link previews when shared (Open Graph and X cards)
+
+Not a search result, but the same `<head>`: social and chat apps build the
+card they show for a shared link from these tags. None of them affects
+ranking.
+
+- **SHOULD give every public page the four Open Graph properties the
+  protocol requires:** `og:title`, `og:type` (`website` for most pages,
+  `article` for posts), `og:image` and `og:url`. `og:url` is the page's
+  canonical URL — the same one as its `rel="canonical"`
+  ([crawling-indexing.md](crawling-indexing.md#duplicates-and-canonicalization)). Write URLs in full with
+  `https://`; the protocol's URL values are full `http(s)` URLs.
+- SHOULD add `og:description` (one or two sentences, same job as the meta
+  description), `og:site_name`, and `og:locale` in `language_TERRITORY`
+  form (`es_CL`; the default is `en_US`), with `og:locale:alternate` for
+  other languages the page exists in.
+- **SHOULD set `og:image:alt` whenever `og:image` is set** — the protocol
+  asks for it: what the image shows, not a caption. Put `og:image:width`
+  and `og:image:height` right after the `og:image` they describe; a new
+  `og:image` starts a new group, and when a tag repeats, the first one
+  wins.
+- **For X, set `twitter:card` and `twitter:title` explicitly** — both are
+  required. Use `summary_large_image` for a large image. Optional:
+  `twitter:description`, `twitter:image`, `twitter:image:alt` (420
+  characters at most) and `twitter:site` (the @account the card is
+  attributed to). X's current documentation no longer says whether it falls
+  back to Open Graph tags, so don't count on it.
+- **X's large-card image:** 2:1, at least 300 × 157 px, at most
+  4096 × 4096 px, under 5 MB; JPG, PNG, WEBP or GIF (only the first frame
+  of an animated GIF). **SVG is not supported** — export a raster.
+- **Decided:** Google wants the `og:image` it may use as the page's preview
+  image in Search to carry no text and not be a logo
+  ([content.md](content.md#images)), while share cards are often designed
+  with a headline on them. Google's documented rule wins for `og:image`; a
+  designed card with text, if wanted, goes in `twitter:image` only. Basis:
+  primary documentation on one side, none on the other.
+- *Estimate, not a documented rule:* one 2:1 raster image satisfies X's
+  large card and serves as `og:image`; check how it crops in the apps the
+  audience actually uses.
 
 ## Video
 
@@ -132,5 +174,14 @@ Title practice, retired features and rendered-markup checks:
 `https://x.com/chrissev/status/2110394539953606870` (read 2026-10-15) —
 `schema`, `seo-audit/references/title-tags.md` and `rankings-push.md`. Its
 title and description character limits are not adopted.
+
+Link previews: The Open Graph protocol, `https://ogp.me/` (read
+2026-12-20). X Developer Platform, "Summary Card with Large Image",
+`https://developer.x.com/en/docs/x-for-websites/cards/overview/summary-card-with-large-image`
+(read 2026-12-20 from a stored copy — the live URL now redirects to
+`https://docs.x.com/overview`, whose index has no cards pages). Prompted
+by Ajay Yadav (@ATechAjay), SEO/AEO/GEO launch checklist,
+`https://x.com/ATechAjay/status/2134553714601955356` (read 2026-12-20) —
+otherwise repeats this folder; it names the tags without details.
 
 Google updates these pages; re-read them when this file is more than a year old.
