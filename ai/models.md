@@ -7,19 +7,21 @@ Claude API (`astro`, `fondoabierto`, `jarvis`). For agent practice in
 general, see [agents.md](agents.md); for testing a feature before and after
 a change, [evals.md](evals.md).
 
-**Tags:** as in the [README](../README.md#how-notes-are-written). From a
-guide on claude.dev, linked from Anthropic's Claude developer account and
-pointing to Anthropic's own docs — treated as vendor documentation. Its
-benchmarks are the vendor's own; prices are as of the read date. The
-prompt cache section is from Claude Code's own docs. **Models
-and prices change every few months: recheck before relying on a number.**
+**Tags:** as in the [README](../README.md#how-notes-are-written). From two
+guides on claude.dev and Anthropic's own docs — treated as vendor
+documentation. Their benchmarks are the vendor's own; prices are as of
+the read date. The prompt cache section is from Claude Code's own docs.
+**Models and prices change every few months: recheck before relying on a number.**
 
 ---
 
 ## Start here
 
-- **Default: Opus 5.5 at `medium` effort** (Claude Code's default). Move
+- **Default: Opus 5.6 at `medium` effort** (Claude Code's default). Move
   down for simpler work, up for the hardest; when unsure, stay here.
+- **Retest effort when the model changes.** Levels don't map from one model
+  to the next: `high` on Opus 5.5 is not `high` on 5.6. Try `low` on work
+  you can check quickly.
 - **Effort is the finer control. Try it before switching models.** Higher
   effort helps when the model needs to think longer, call more tools or
   check its own work; it adds latency. It cannot add knowledge or skill the
@@ -28,14 +30,22 @@ and prices change every few months: recheck before relying on a number.**
 | Work | Model and effort |
 |---|---|
 | Classification, routing, tagging, high-volume extraction | Haiku 5.5, `medium` |
-| Subagents that find files, read logs, summarise, run tests | Haiku 5.5 or Sonnet 5.5 |
-| Chat and interactive sessions | Sonnet 5.5 `low`/`medium`; Haiku for simple high-volume chat |
-| Well-scoped coding: bug fixes, iterations, spec-driven work | Sonnet 5.5 `medium`, then `high` |
-| Everyday engineering, debugging, multi-PR features | Opus 5.5 `medium`, then `high` |
-| Repeated agent tasks: investigation, review, drafting | Sonnet 5.5 `medium` |
-| Documents, slides, spreadsheets | Sonnet 5.5 `high`; Opus for complex models or large source piles |
-| Computer use, vision-heavy work | Opus 5.5 `medium` |
-| Major refactors, migrations, architecture, leading many subagents; deep research | Fable 5.2 `medium`, then `high` |
+| Subagents that find files, read logs, summarise, run tests | Haiku 5.5 or Sonnet 5.6 |
+| Chat in a product | Sonnet 5.6 `low`/`medium`; Haiku for simple high-volume chat |
+| Fast back-and-forth where you read every reply | Opus 5.6 `low`, or Sonnet 5.6 |
+| Common features and bug fixes, everyday engineering, debugging | Opus 5.6 `medium`, then `high` |
+| Open problems with a score to beat (speed, accuracy) | Opus 5.6 `medium` |
+| Repeated agent tasks: investigation, review, drafting | Sonnet 5.6 `medium` |
+| Documents, slides, spreadsheets | Sonnet 5.6 `high`; Opus for complex models or large source piles |
+| Drawings, screenshots, 3D, animation, computer use | Opus 5.6 `medium` |
+| Major refactors, migrations, architecture; deep research | Fable 5.2 `medium`, then `high` |
+| Leading a large team of agents, days of unattended work | Fable 5.2 |
+
+**Decided:** common features and bug fixes go to Opus 5.6 `medium`, as the
+December guide and the models overview ("start with Claude Opus 5.6 for
+most workloads") say. Rejected: the November guide's Sonnet 5.5 for
+well-scoped coding, which predates 5.6. The Sonnet 5.6 rows carry over the
+November guide's Sonnet 5.5 advice; it has not been measured again.
 
 A clear spec doesn't make a task easy: migrations and performance work can
 still need Opus or Fable.
@@ -52,9 +62,9 @@ In this order:
    smaller one.
 
 Past `high`, one more effort level can cost as much as the next model: on
-the vendor's coding benchmark, Opus 5.5 at `xhigh` scored ~1.4 points above
-`high` at 2.5× the cost, while Fable 5.2 at `high` matched Opus at `max`
-for about half the cost per task. Test the bigger model before pushing
+the vendor's coding benchmark (5.5 figures, not repeated for 5.6), Opus 5.5
+at `xhigh` scored ~1.4 points above `high` at 2.5× the cost, while Fable 5.2
+at `high` matched Opus at `max` for about half the cost per task. Test the bigger model before pushing
 effort past `high`.
 
 ## Cost
@@ -75,8 +85,9 @@ effort past `high`.
   Compact first, or start a fresh session from a written plan. Other
   cache breakers: [Keeping the prompt cache warm](#keeping-the-prompt-cache-warm).
 - Prices per million tokens, input / output, as read: Haiku 5.5 $0.10 /
-  $0.50 (prompts ≤ 100K), Sonnet 5.5 $2 / $10, Opus 5.5 $4 / $20, Fable 5.2
-  $8 / $40. All have a 1M context window.
+  $0.50 (prompts ≤ 100K), Sonnet 5.6 $2 / $10, Opus 5.6 $4 / $20, Fable 5.2
+  $8 / $40. The 5.6 models cost the same as 5.5. All have a 1M context
+  window.
 
 ## Keeping the prompt cache warm
 
@@ -189,8 +200,8 @@ $0.02 cached against $0.80 rebuilt). A rebuild on a short chat is cheap.
   main model. **Decided:** a popular routing skill sends "well-scoped edits
   against a clear spec" to Sonnet subagents; the guide keeps code edits on
   the main model when delegating and warns the `opusplan` alias does the
-  reverse. Rejected — Sonnet is fine as a *session* model for well-scoped
-  coding (table above), not as a delegate for edits.
+  reverse. Rejected — Sonnet is fine as a *session* model when you read
+  every reply (table above), not as a delegate for edits.
 - **The built-in Explore subagent runs on the session's model**; to keep
   exploration cheap, define your own. Drop this into a project's
   `.claude/agents/Explore.md`, or `~/.claude/agents/` for every project:
@@ -226,13 +237,31 @@ $0.02 cached against $0.80 rebuilt). A rebuild on a short chat is cheap.
 
 Check before switching a product's model:
 
-- Opus 5.5 and Fable 5.2 always think; turning thinking off is an error.
-  Read response blocks by `type`.
-- `tool_choice` of `any` or a named tool returns 400 on Sonnet 5.5, Opus 5.5
-  and Fable 5.2: send `auto`, mark the tool `strict: true`, and say in the
-  prompt when to use it.
-- Fable 5.2 keeps its thinking: if earlier content changes, the request
-  fails — keep conversation history append-only.
+- Opus 5.5 and later, Sonnet 5.6 and Fable 5.2 always think; turning
+  thinking off is an error. Read response blocks by `type`.
+- `tool_choice` of `any` or a named tool returns 400 on Sonnet and Opus 5.5
+  and 5.6, and on Fable 5.2: send `auto`, mark the tool `strict: true`,
+  and say in the prompt when to use it.
+- **MUST keep conversation history append-only** on Opus 5.6, Sonnet 5.6
+  and Fable 5.2: when thinking is sent back, a changed earlier message, tool
+  or system prompt returns 400. New instructions go in a new message.
+- Opus and Sonnet 5.6 reject `temperature`, `top_p`, `top_k` and a
+  prefilled assistant turn. Computer use on Opus 5.6 needs the
+  `computer_toolset_20260801` toolset.
+- **Check `stop_reason` before parsing.** `refusal` is a normal response,
+  not an error: Opus 5.6's safeguards sometimes stop legitimate work, so
+  handle it or retry on another model. `schema_enforcement_failed` means
+  the structured output may be incomplete: send the request again.
+- **Leave room for thinking**, which counts toward `max_tokens` even when
+  not shown. Agentic coding on Opus 5.6: 128,000, streamed. Compaction: at
+  least 16,000, or 64,000 at `xhigh` or `max`; with 4,096 it often returned
+  no summary.
+- Commands that run past five minutes outlive the default cache: compare
+  the 1-hour one (20–25% cheaper on such tasks in Anthropic's tests).
+- Opus 5.6 can read more than a research task needs. For work other than
+  coding, tell it to keep tool output small and widen only if the first
+  look misses: 10–33% cheaper in Anthropic's tests, with slightly lower
+  scores on web research, so check quality.
 - Haiku 4.5 → 5.5: effort replaces `budget_tokens`; non-default sampling
   parameters error; messages must end with a user turn.
 - Run the product's eval set on the new model before switching
@@ -275,5 +304,16 @@ Martin (Anthropic), "Unhobbling agent harnesses",
 Claude Fable 5.2" on standing delegation lines,
 `https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2`
 (read 2026-12-09).
+
+Opus 5.6 defaults, the December table and the API notes: Addy Osmani,
+"Getting the most out of Opus 5.6", claude.dev (2026-12-21),
+`https://claude.dev/blog/getting-the-most-out-of-opus-5-6/`, checked against
+"Models overview", `https://platform.claude.com/docs/en/models/overview`,
+"Prompting Claude Opus 5.6",
+`https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6`,
+and the Opus 5.6 and Sonnet 5.6 migration guides,
+`https://platform.claude.com/docs/en/models/opus-5-6/migration-guide` and
+`https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide`
+(read 2026-12-22). `schema_enforcement_failed` is from the article only.
 
 Re-read when this file is more than six months old.

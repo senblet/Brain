@@ -40,7 +40,7 @@ Badges count the decisions a file records where sources disagreed.*
 | AI | [ai/skill-libraries.md](ai/skill-libraries.md) | External skill, web-platform and video repos read, and which to use |
 | Operations | [operations/agency.md](operations/agency.md) | Running a studio with AI: niche, offer and proof, one folder per client, the ten jobs on real records, audit lens, hiring |
 | Operations | [operations/product-process.md](operations/product-process.md) | Specs, scope and time budgets, prototypes, decisions, writing so others can act |
-| Checklist | [checklists/new-project.md](checklists/new-project.md) | What to set up when starting a new project: SEO, performance, design, product, measurement, AI features, agents, brand |
+| Checklist | [checklists/new-project.md](checklists/new-project.md) | What to set up when starting a new project: SEO, performance, design, product, measurement, AI features, agents, working with Claude Code, brand |
 
 ## Using the brain from another project
 
