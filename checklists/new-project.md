@@ -181,6 +181,15 @@ project beyond writing code.
       unattended run has a way to report problems
       ([ai/agents.md](../ai/agents.md#structure-the-model-no-longer-needs)).
 
+## Working with Claude Code
+
+From [ai/agents.md](../ai/agents.md#structure-the-model-no-longer-needs).
+For every project built with it.
+
+- [ ] `CLAUDE.md` says how much to check (tests for the change once, full
+      suite once at the end), which areas get more, and what to do with
+      extra work noticed on the way.
+
 ## Brand
 
 From [marketing/content.md](../marketing/content.md). For projects with

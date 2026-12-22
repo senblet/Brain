@@ -94,6 +94,16 @@ OUTPUT:      fixed sections
   own, and Claude Code cut over 80% of its system prompt, many fixed rules
   included, with no measured loss — vendor guidance with data wins over
   practitioner habit.
+- **Give it the score, not the method.** When there is a number to beat, a
+  failing test or a practice environment, state it with what must stay the
+  same, and leave the approach open. Asked only for a strong chess engine
+  in an hour, Opus 5.6 trained its own small network in every run (vendor
+  demo).
+- **With several sources, ask what doesn't match up.** It surfaces errors in
+  the material and shows whether the model really read it.
+- **Changing requirements midway:** mark the change on the drawing or
+  screenshot, say "whatever is not marked stays as it was", keep the same
+  pass list, and have the result put in a new folder to compare.
 - **DON'T add boosters** — "IMPORTANT", "CRITICAL", "be extra careful" —
   or "double-check your work". They are an uncalibrated effort signal; set
   effort instead ([models.md](models.md#start-here)), and if work looks
@@ -242,6 +252,25 @@ skipped test runs) — keep such a line where your own runs show the gap.
   says Opus 5+ checks its own work unasked — both hold: no checking lines
   in the prompt, and an independent check stays, on the finished output
   only.
+- **Say when to stop checking.** Opus 5.6 tests more than 5.5 by default and
+  waits for it. **SHOULD** put a cap in `CLAUDE.md`: run the tests for what
+  changed once, the full suite once at the end, no re-runs of passing tests
+  or benchmarks unless asked; and name the risky areas (money, permissions,
+  migrations, anything sent or published, bugs that are hard to reproduce)
+  where it checks as much as it needs. This limits checking; it is not one
+  of the rituals above.
+- **Say what to do with extra work it notices.** The article's line: do what
+  was asked, list the rest at the end. The studio's projects also let it fix
+  small, safe things nearby in a separate commit.
+- **A second pass for work people will see.** On visual work Opus 5.6 keeps
+  things simple unless asked for more. Treat the first version as a draft:
+  a fresh subagent critiques the render, then one full pass on specific
+  notes, never "improve it". Two rounds at most for a new page or redesign,
+  one for a post, none for a tweak.
+- **Other agents' findings are evidence, not orders.** Opus 5.6 can stop at
+  another agent's objection even when it is wrong. Say so in `CLAUDE.md`,
+  and write key rules there rather than have one agent relay them. An
+  approval that must hold is stated as a rule and enforced in code.
 - **General tools over narrow ones.** Prefer tools with a simple interface
   and wide use (shell, SQL, git) to many overlapping single-purpose tools;
   a narrow tool decides in advance what the agent can do. Keep a narrow
@@ -517,4 +546,14 @@ shared via `https://x.com/marcusyul/status/2118740439209848950`, read
 `agents-digest/gstack-AGENTS.md` (the reuse ladder). Verdict on the library:
 [skill-libraries.md](skill-libraries.md#garrytangstack--a-coding-sprint-in-slash-commands).
 
-All practitioner opinion; re-read when this file is more than six months old.
+Addy Osmani, "Getting the most out of Opus 5.6", claude.dev (2026-12-21),
+`https://claude.dev/blog/getting-the-most-out-of-opus-5-6/` (read
+2026-12-22) — score not method, mismatches between sources, marked-up
+changes, capping checks, extra work, second pass, other agents' objections.
+Checked against "Prompting Claude Opus 5.6",
+`https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6`
+(read 2026-12-22). Vendor sources. Critique rounds by size and small nearby
+fixes are the studio's own rules (2026-12-22).
+
+All practitioner opinion unless marked as vendor; re-read when this file is
+more than six months old.
