@@ -55,7 +55,8 @@ still need Opus or Fable.
 In this order:
 
 1. **Give it a way to verify its own work** — a test, a build, a script
-   that calls the endpoint.
+   that calls the endpoint, a `verify` skill
+   ([coding.md](coding.md#give-it-a-way-to-check-its-work)).
 2. **Raise effort one level** — before adding instructions or emphasis to
    the prompt ([agents.md](agents.md#writing-a-task)).
 3. **Move to the next model up, at a lower effort** than you used on the
