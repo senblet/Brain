@@ -183,12 +183,22 @@ project beyond writing code.
 
 ## Working with Claude Code
 
-From [ai/agents.md](../ai/agents.md#structure-the-model-no-longer-needs).
+From [ai/coding.md](../ai/coding.md) and
+[ai/agents.md](../ai/agents.md#structure-the-model-no-longer-needs).
 For every project built with it.
 
 - [ ] `CLAUDE.md` says how much to check (tests for the change once, full
       suite once at the end), which areas get more, and what to do with
       extra work noticed on the way.
+- [ ] A `verify` skill that starts the app and tries to break it.
+- [ ] If a push to `main` deploys, or only a person may merge: the branch
+      protected on GitHub or the push denied in the permission rules, not
+      only asked for in the chat.
+- [ ] `docs/SECURITY.md`: what is protected, from whom, what is accepted.
+      `docs/PRODUCT.md` and `docs/DESIGN.md` when there are principles to
+      write down.
+- [ ] The paths a person always reads before merging are listed (auth,
+      billing, permissions, migrations, CI).
 
 ## Brand
 

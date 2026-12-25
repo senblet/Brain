@@ -3,8 +3,10 @@
 The general rules for putting an AI agent on real work: what it reads, how a
 task is written (including classifying at volume), when to use an agent
 instead of plain automation, what it may do on its own, how much structure
-to put around the model, the ways it reliably fails, coding with agents,
-writing skills, long-running goals, scheduled loops, and rollout. Domain files add only what is specific to them:
+to put around the model, the ways it reliably fails, writing skills,
+long-running goals, scheduled loops, and rollout. Building software with a
+coding agent is in [coding.md](coding.md). Domain files add only what is
+specific to them:
 [marketing/agents.md](../marketing/agents.md) (marketing agents),
 [operations/agency.md](../operations/agency.md) (studio operations),
 `seo/` (SEO publishing). For orchestrating many agents in one run, see
@@ -330,35 +332,6 @@ skipped test runs) — keep such a line where your own runs show the gap.
   containing "Sprint 5" made one agent invent sprint numbers; a board with no
   status field made it infer "done" from end dates.
 
-## Coding with agents
-
-- **Explore before coding.** The agent reads the code and the request, then
-  returns its understanding and clarifying questions — scope, data model,
-  interface, validation — with no code yet.
-- **Plan in a file.** Turn the exploration into a `plan.md` in the repo: a
-  summary, the key decisions, tasks with a status the agent updates as it
-  goes. Agree on it, then execute against it; it keeps long runs on course.
-- **Reuse before writing.** Stop at the first that holds: a helper already
-  in the repo, the standard library, a platform feature (CSS over JS, a
-  database constraint over app code), an installed dependency. DON'T add a
-  dependency for what a few lines cover. Fix bugs at the root, in the shared
-  function, not with a guard in every caller.
-- **Tasks, not problems:** a defined scope and a quick way to test. "Re-
-  architect the codebase" is not a task. Work in small loops — specify a
-  piece, it writes it, review, specify the next; a wrong large refactor
-  damages many files.
-- **Reflect before fixing.** "List the differences between the screenshot
-  and your implementation — no code." "List possible causes of this error —
-  no code." Then choose which to fix.
-- **Debug in order:** let it try; have it add logs, run, and read them; ask a
-  different model to diagnose; revert, rewrite the request, and ask what a
-  better request would have been.
-- **Roles, written into the project's `CLAUDE.md`:** the person owns the
-  problem and how users should feel; the agent owns how it is built and
-  challenges the person rather than pleasing them. Nothing ships until a
-  person understands it (workspace rule).
-- After each feature, update the docs the agent reads, in the same change.
-
 ## Writing skills
 
 A skill is a reusable instruction pack the agent loads when a task matches.
@@ -433,6 +406,10 @@ Work that runs on a schedule without anyone watching:
 - **MUST:** a documented kill switch; no raw personal data in its state or
   logs; spend changes capped per run (one source: ≤ 20%). Revenue or spend
   anomalies are flagged, never self-corrected.
+- **Give a cloud run only the connectors it needs.** Claude Code's scheduled
+  tasks run without you, in auto mode, with every connected app included by
+  default, and may write through them. Remove the rest when you set it up
+  ([what auto mode allows](coding.md#what-it-may-run-without-asking)).
 - **Report only exceptions.** No flags means no message; a person hears
   only about what needs them.
 - **SHOULD give it a way to report problems** with its task or
@@ -527,11 +504,8 @@ building the context file by questions, `UNKNOWN` for gaps.
 
 `refoundai/lenny-skills` (MIT), `https://github.com/refoundai/lenny-skills`,
 shared via `https://x.com/chrissev/status/2110394539953606870` (read
-2026-10-15) — `building-with-ai-agents` (Zevi Arnovitz's explore → plan
-commands and his "what led you there" postmortem, under *Every rejection*;
-Boris Cherny on model choice), `ai-assisted-prototyping`
-(reflection, debugging order). Its "never edit by hand" and self-review
-advice is not adopted.
+2026-10-15) — `building-with-ai-agents` (Zevi Arnovitz's "what led you
+there" postmortem, under *Every rejection*; Boris Cherny on model choice).
 
 `coreyhaines31/marketingskills` (MIT),
 `https://github.com/coreyhaines31/marketingskills` (read 2026-10-15) — skill
@@ -542,8 +516,8 @@ audit scoring (`ads/references/audit-guardrails.md`), research in two steps
 
 `garrytan/gstack` (MIT), `https://github.com/garrytan/gstack` (v1.98,
 shared via `https://x.com/marcusyul/status/2118740439209848950`, read
-2026-11-07) — `write-skill` (the edit ladder, levels, size check) and
-`agents-digest/gstack-AGENTS.md` (the reuse ladder). Verdict on the library:
+2026-11-07) — `write-skill` (the edit ladder, levels, size check). Verdict
+on the library:
 [skill-libraries.md](skill-libraries.md#garrytangstack--a-coding-sprint-in-slash-commands).
 
 Addy Osmani, "Getting the most out of Opus 5.6", claude.dev (2026-12-21),
@@ -554,6 +528,10 @@ Checked against "Prompting Claude Opus 5.6",
 `https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6`
 (read 2026-12-22). Vendor sources. Critique rounds by size and small nearby
 fixes are the studio's own rules (2026-12-22).
+
+"Automate work with scheduled tasks", Claude Code docs,
+`https://code.claude.com/docs/en/routines` (read 2026-12-25) — connectors and
+auto mode in cloud runs.
 
 All practitioner opinion unless marked as vendor; re-read when this file is
 more than six months old.

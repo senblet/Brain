@@ -44,7 +44,7 @@ advise on.
 |---|---|
 | **Load as-is** | `ai-evals` (when building any LLM feature), `marketplace-liquidity-take-rates`, `supply-demand-balance`, `marketplace-fundamentals`, `measuring-pmf`, `user-onboarding-activation`, `pricing-strategy`, `customer-interviews`, `product-experiments`, `writing-prds` |
 | **Reference only** | `high-stakes-decisions`, `evaluating-trade-offs` |
-| **Don't load** | `building-with-ai-agents` (pushes "never edit by hand" and self-review; the useful commands are in `ai/agents.md`), `ai-assisted-prototyping` (for non-technical PMs), `seo-strategy` (cuts against `seo/`), `launch-planning`, people/org/career skills (big-company material) |
+| **Don't load** | `building-with-ai-agents` (pushes "never edit by hand" and self-review; the useful commands are in `ai/coding.md`), `ai-assisted-prototyping` (for non-technical PMs), `seo-strategy` (cuts against `seo/`), `launch-planning`, people/org/career skills (big-company material) |
 
 ## `Leonxlnx/taste-skill` — frontend design
 
@@ -69,8 +69,8 @@ next one reads (`/office-hours` writes a design doc that `/plan-ceo-review`
 and `/autoplan` read). Read in full: README, `docs/why-gstack.md`,
 `office-hours`, `write-skill`, the agents digest; the other skills are
 judged from their README entries. The useful rules are in
-[agents.md](agents.md) (the skill edit ladder under *Writing skills*, the
-reuse ladder under *Coding with agents*) and
+[agents.md](agents.md) (the skill edit ladder under *Writing skills*),
+[coding.md](coding.md#giving-it-the-work) (the reuse ladder) and
 [product/strategy.md](../product/strategy.md#validating-an-idea) (the
 office-hours questions).
 
