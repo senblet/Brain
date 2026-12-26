@@ -19,7 +19,7 @@ Badges count the decisions a file records where sources disagreed.*
 | SEO | [seo/crawling-indexing.md](seo/crawling-indexing.md) | robots.txt, `noindex`, sitemaps, canonicals and pagination, redirects and migrations, JavaScript sites, URLs, international sites |
 | SEO | [seo/content.md](seo/content.md) | Helpful content, E-E-A-T, AI content, keyword research and choosing pages (comparison, programmatic), ads and interstitials, images |
 | SEO | [seo/links.md](seo/links.md) | Writing links and earning them without link spam |
-| SEO | [seo/appearance.md](seo/appearance.md) | How pages look in results: titles, snippets, video, structured data (incl. retired features) |
+| SEO | [seo/appearance.md](seo/appearance.md) | How pages look in results: titles, snippets, video, structured data (incl. retired features); link previews when shared (Open Graph, X cards) |
 | SEO | [seo/ai-search.md](seo/ai-search.md) | Google's AI features; AI crawler tokens; how assistants pick sources; measuring citations |
 | SEO | [seo/local.md](seo/local.md) | Local businesses: map pack vs results vs AI, profile, reviews, citations, site structure, regulated industries, measuring |
 | Marketing | [marketing/content.md](marketing/content.md) | Brand and content: future demand and positioning, founder vs brand accounts, copy thinking and writing, hooks, funnel and pillars, channels, forums and launch sites, creators, community, testing creative, content team |

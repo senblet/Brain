@@ -358,6 +358,8 @@ applies to the three sections after it.
 - **Preferred preview image** via `og:image` or schema.org
   `primaryImageOfPage` / `image`: relevant and representative, **not a logo**,
   **no text in the image**, no extreme aspect ratio, high resolution.
+  The rest of the share-preview tags are in
+  [appearance.md](appearance.md#link-previews-when-shared-open-graph-and-x-cards).
 - Image sitemaps may list images on other domains (CDNs).
 
 ## Sources
