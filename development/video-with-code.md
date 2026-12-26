@@ -9,7 +9,8 @@ practitioners have the agent drive a video model and do the editing itself.
 
 **Tags:** as in the [README](../README.md#how-notes-are-written). Practice
 documented in several public repositories (read 2026-11-04), most fully in
-`lemo-opuscar`'s `TECHNIQUE.md`; no measurements behind the quality claims.
+`lemo-opuscar`'s `TECHNIQUE.md`, plus two X posts on explainers (read
+2026-12-25); no measurements behind the quality claims.
 Which of the repos to use: [ai/skill-libraries.md](../ai/skill-libraries.md#video-with-code).
 
 ---
@@ -70,11 +71,25 @@ script compares each visual hit with its cue (aim for 0 ms).
   only broad direction still produce coherent films; more requirements give
   more accurate ones, and higher reasoning effort gives more elaborate
   scenes (one practitioner's observation).
+- **SHOULD brief an explainer for its viewer.** Add this line to the prompt;
+  it helps the model picture what the viewer does and doesn't know (tip from
+  Alex Albert, Anthropic, for Opus 5.6; no measurements given):
+
+  ```
+  Assume the viewer has no context and will only watch the video quickly
+  once. Stick to 2-3 ideas and explain them like you're talking to a
+  friend. Save any punchy lines for a few big moments.
+  ```
+
 - **The agent reviews from output, not code:** contact sheets of a frame
   every 1–2 s, frame strips around key actions, then a full watch with
   sound. One repo adds a second model scoring each film against a rubric
   for two rounds; the judge runs separately from the maker
   ([ai/agent-workflows.md](../ai/agent-workflows.md#verification-is-the-point)).
+- **Test an explainer on a fresh agent:** give one with no context the
+  voice-over text and a contact sheet, and ask what it couldn't explain to
+  a friend. What it names is what to fix (one practitioner, tried on one
+  clip: three fresh agents all named the same gap first).
 - **Parallel chapters:** a written animation guide briefs subagents; each
   owns one chapter file; shared files are read-only — a bug in one is
   reported, not patched by the chapter's agent.
@@ -121,6 +136,11 @@ Read 2026-11-04, via RodmanAi's list,
 Read 2026-12-14, via `https://x.com/nikosolenne/status/2132251194533822661`:
 `https://github.com/remotion-dev/skills` (skills files) and
 `https://www.remotion.dev/docs/license/pricing` (free-licence terms).
+
+Read 2026-12-25: Alex Albert (Anthropic), the viewer line for explainer videos,
+`https://x.com/alexalbert__/status/2136114693060313461`, and Omar
+Hernández's reply with the fresh-agent test,
+`https://x.com/ohernandezdev/status/2136155782144028819`.
 
 Tooling here moves monthly; re-read when this file is more than six months
 old.

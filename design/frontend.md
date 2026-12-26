@@ -253,8 +253,11 @@ Copy tells live with the copy rules:
   one-second glance, squint, cover the logo, count the edges, check spacing,
   the phone, collisions.
 - Fix in this order: idea → hierarchy → composition → type → imagery →
-  colour → detail → motion. The top three problems per round, three rounds
-  at most.
+  colour → detail → motion. The top three problems per round; two rounds
+  at most for a new page or redesign, none for a tweak
+  ([ai/agents.md](../ai/agents.md#structure-the-model-no-longer-needs)).
+  **Decided:** this said three rounds (practitioner); the studio's own
+  limit wins.
 - The critic is a separate context that sees only the screenshots
   ([ai/agents.md](../ai/agents.md#known-failure-modes)).
 

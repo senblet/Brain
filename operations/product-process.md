@@ -4,7 +4,7 @@ How the studio decides what to build and keeps it small: framing a request,
 writing a one-page spec, time budgets instead of estimates, prototypes,
 making decisions, and writing so others can act. Applies to client work and
 the studio's own products. Coding with agents is in
-[ai/agents.md](../ai/agents.md#coding-with-agents).
+[ai/coding.md](../ai/coding.md).
 
 **Tags:** as in the [README](../README.md#how-notes-are-written). Operator
 practice from Lenny's Podcast and newsletter (via `lenny-skills`), named
